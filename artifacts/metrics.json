@@ -1,0 +1,130 @@
+{
+  "dataset": "Synthetic transactions (educational simulation)",
+  "seed": 42,
+  "rows": 24000,
+  "positive_rate": 0.05125,
+  "split": {
+    "train": 14400,
+    "validation": 4800,
+    "test": 4800
+  },
+  "test_positive_rate": 0.05125,
+  "selected_model": "Gradient boosting",
+  "selection": "Highest validation average precision (PR-AUC); threshold maximizes validation F1.",
+  "selected_metrics": {
+    "pr_auc": 0.18811363275868614,
+    "roc_auc": 0.738975563339296,
+    "precision": 0.256,
+    "recall": 0.2601626016260163,
+    "f1": 0.25806451612903225,
+    "brier": 0.04551815493815976,
+    "threshold": 0.12968984619937063,
+    "confusion_matrix": {
+      "tn": 4368,
+      "fp": 186,
+      "fn": 182,
+      "tp": 64
+    }
+  },
+  "models": [
+    {
+      "name": "Logistic regression",
+      "validation_pr_auc": 0.16466785605946613,
+      "test": {
+        "pr_auc": 0.2046177987699894,
+        "roc_auc": 0.7218964119812477,
+        "precision": 0.21502590673575128,
+        "recall": 0.33739837398373984,
+        "f1": 0.2626582278481013,
+        "brier": 0.04506831800120518,
+        "threshold": 0.11477752005867134,
+        "confusion_matrix": {
+          "tn": 4251,
+          "fp": 303,
+          "fn": 163,
+          "tp": 83
+        }
+      }
+    },
+    {
+      "name": "Random forest",
+      "validation_pr_auc": 0.1667733703523528,
+      "test": {
+        "pr_auc": 0.18229283714569441,
+        "roc_auc": 0.7369568787914493,
+        "precision": 0.33070866141732286,
+        "recall": 0.17073170731707318,
+        "f1": 0.225201072386059,
+        "brier": 0.045306503592975805,
+        "threshold": 0.18620669671205772,
+        "confusion_matrix": {
+          "tn": 4469,
+          "fp": 85,
+          "fn": 204,
+          "tp": 42
+        }
+      }
+    },
+    {
+      "name": "Gradient boosting",
+      "validation_pr_auc": 0.19234920022827248,
+      "test": {
+        "pr_auc": 0.18811363275868614,
+        "roc_auc": 0.738975563339296,
+        "precision": 0.256,
+        "recall": 0.2601626016260163,
+        "f1": 0.25806451612903225,
+        "brier": 0.04551815493815976,
+        "threshold": 0.12968984619937063,
+        "confusion_matrix": {
+          "tn": 4368,
+          "fp": 186,
+          "fn": 182,
+          "tp": 64
+        }
+      }
+    },
+    {
+      "name": "Neural network",
+      "validation_pr_auc": 0.15957747290918556,
+      "test": {
+        "pr_auc": 0.15301452805976334,
+        "roc_auc": 0.6840060199020963,
+        "precision": 0.22,
+        "recall": 0.22357723577235772,
+        "f1": 0.2217741935483871,
+        "brier": 0.04739628549368023,
+        "threshold": 0.15525386006895195,
+        "confusion_matrix": {
+          "tn": 4359,
+          "fp": 195,
+          "fn": 191,
+          "tp": 55
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "amount": 60.730000000000004,
+    "account_age_days": 457.0,
+    "transactions_24h": 2.0,
+    "failed_attempts_24h": 0.0,
+    "distance_km": 13.425,
+    "hour": 0.0,
+    "new_device": 0.0,
+    "international": 0.0,
+    "is_card_present": 1.0
+  },
+  "sklearn_version": "1.8.0",
+  "features": [
+    "amount",
+    "account_age_days",
+    "transactions_24h",
+    "failed_attempts_24h",
+    "distance_km",
+    "hour",
+    "new_device",
+    "international",
+    "is_card_present"
+  ]
+}

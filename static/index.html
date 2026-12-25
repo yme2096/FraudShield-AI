@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FraudShield AI | Risk intelligence</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span class="brand-icon">F<span>✓</span></span><div>FraudShield <b>AI</b><small>Transaction intelligence</small></div></a>
+  <nav aria-label="Main navigation"><a class="navlink active" href="#overview">◈ &nbsp; Overview</a><a class="navlink" href="#analyze">⌕ &nbsp; Analyze transaction</a><a class="navlink" href="#evaluation">▥ &nbsp; Model evaluation</a><a class="navlink" href="#history">◷ &nbsp; Session history</a><a class="navlink" href="/docs" target="_blank" rel="noopener">↗ &nbsp; API documentation</a></nav>
+  <div class="sidebar-footer"><span class="online-dot"></span> <span id="connection">Connecting to model…</span><small>Research demo · v1.0</small></div>
+</aside>
+<main>
+  <header class="topbar"><span>Workspace / Risk monitoring</span><span class="environment">SYNTHETIC DATA</span></header>
+  <section id="overview">
+    <div class="intro"><div><p class="eyebrow">FRAUD RISK ANALYTICS</p><h1>Transaction overview</h1><p>Score payment signals and explore model performance.</p></div><a class="primary" href="#analyze">Analyze transaction <span>↗</span></a></div>
+    <div class="notice"><strong>Research environment.</strong> Scores come from a model trained on simulated transactions, not real payment data. Do not use them for actual payment decisions.</div>
+    <div class="metrics">
+      <article class="card metric"><span>Selected model</span><strong id="model">—</strong><small>Validation-selected classifier</small></article>
+      <article class="card metric"><span>Test PR-AUC</span><strong id="pr">—</strong><small id="baseline">Against synthetic prevalence</small></article>
+      <article class="card metric"><span>Test recall</span><strong id="recall">—</strong><small>Share of fraud labels detected</small></article>
+      <article class="card metric"><span>Dataset size</span><strong id="rows">—</strong><small id="split">Train / validation / test</small></article>
+    </div>
+  </section>
+  <section id="analyze">
+    <div class="section-heading"><div><h2>Analyze transaction</h2><p>Enter signals or load a scenario to explore the classifier.</p></div><div class="presets"><button type="button" id="routine">Routine payment</button><button type="button" id="elevated">Elevated signals</button></div></div>
+    <div class="analysis-grid">
+      <article class="card formcard"><h3>Transaction details</h3><form id="predict-form"><div class="form-grid">
+        <label>Amount (USD)<input name="amount" type="number" min=".01" max="12000" step=".01" required value="48.50"></label>
+        <label>Account age (days)<input name="account_age_days" type="number" min="0" max="3650" required value="900"></label>
+        <label>Payments in last 24h<input name="transactions_24h" type="number" min="0" max="40" required value="2"></label>
+        <label>Failed attempts in last 24h<input name="failed_attempts_24h" type="number" min="0" max="10" required value="0"></label>
+        <label>Distance from usual location (km)<input name="distance_km" type="number" min="0" max="10000" step=".01" required value="5"></label>
+        <label>Hour of day (0–23)<input name="hour" type="number" min="0" max="23" required value="14"></label>
+      </div><div class="checks"><label><input name="new_device" type="checkbox"> New device</label><label><input name="international" type="checkbox"> International</label><label><input name="is_card_present" type="checkbox" checked> Card present</label></div><button id="submit" class="primary submit" type="submit">Score transaction <span>→</span></button><div id="error" role="alert"></div></form></article>
+      <article class="card result" aria-live="polite"><div class="result-heading"><h3>Risk assessment</h3><span class="status" id="decision">Ready to analyze</span></div><div class="score-wrap"><div class="ring" id="ring"><div><strong id="score">—</strong><small>model score</small></div></div><div class="score-info"><p id="result-text">Submit a transaction to see a risk score and decision threshold.</p><small id="threshold">Threshold: —</small></div></div><h4>Top feature effects</h4><p class="muted">Change in score when a single input is replaced by its training reference value.</p><div id="effects" class="effects"><p class="empty">No assessment yet.</p></div></article>
+    </div>
+  </section>
+  <section id="evaluation"><div class="section-heading"><div><h2>Model evaluation</h2><p>Four classifiers compared on a held-out synthetic test split.</p></div></div><div class="evaluation-grid"><article class="card"><h3>Classifier comparison</h3><p class="muted">Average precision (PR-AUC); higher is better. Model selection used validation data only.</p><div id="bars" class="bars"></div><div class="table-wrap"><table><thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody id="model-rows"></tbody></table></div></article><article class="card"><h3>Confusion matrix</h3><p class="muted">Selected model, held-out test set.</p><div class="matrix"><div></div><span>Not flagged</span><span>Flagged</span><span>Legitimate</span><div class="matrix-cell good"><small>True negative</small><strong id="tn">—</strong></div><div class="matrix-cell bad"><small>False positive</small><strong id="fp">—</strong></div><span>Fraud</span><div class="matrix-cell bad"><small>False negative</small><strong id="fn">—</strong></div><div class="matrix-cell good"><small>True positive</small><strong id="tp">—</strong></div></div><div id="selection" class="muted selection"></div></article></div></section>
+  <section id="history"><div class="section-heading"><div><h2>Session history</h2><p>Local to this browser tab; cleared on refresh.</p></div><button type="button" id="clear">Clear history</button></div><article class="card table-wrap"><table><thead><tr><th>Time</th><th>Amount</th><th>Model score</th><th>Decision</th></tr></thead><tbody id="history-rows"><tr><td colspan="4" class="empty">No transactions analyzed.</td></tr></tbody></table></article></section>
+  <footer>FraudShield AI · Educational machine learning project · No real payment data</footer>
+</main></body></html>
